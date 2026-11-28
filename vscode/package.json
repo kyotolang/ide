@@ -1,0 +1,49 @@
+{
+  "name": "kyoto-language",
+  "displayName": "Kyoto Language",
+  "description": "Syntax and editor support for Kyoto source files",
+  "version": "0.1.1",
+  "publisher": "kyoto-lang",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onLanguage:kyoto"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "kyoto",
+        "aliases": [
+          "Kyoto",
+          "kyoto"
+        ],
+        "extensions": [
+          ".kyo"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kyoto",
+        "scopeName": "source.kyoto",
+        "path": "./syntaxes/kyoto.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Kyoto",
+      "properties": {
+        "kyoto.compilerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute Linux path to the Kyoto compiler in a WSL workspace. When empty, use the compiler bundled with this extension, then build/bin/kyoto in the workspace, then kyoto from PATH."
+        }
+      }
+    }
+  }
+}

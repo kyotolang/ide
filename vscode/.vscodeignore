@@ -1,0 +1,5 @@
+package-vsix.sh
+.vscodeignore
+.vscode/**
+*.vsix
+.git/**
