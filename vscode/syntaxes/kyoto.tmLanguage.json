@@ -84,19 +84,23 @@
       "patterns": [
         {
           "name": "storage.type.primitive.kyoto",
-          "match": "\\b(?:i32|i64|u8|void)\\b"
+          "match": "\\b(?:bool|i32|i64|u8|void)\\b"
         },
         {
           "name": "keyword.control.kyoto",
-          "match": "\\b(?:if|else|while|for|in|step|return)\\b"
+          "match": "\\b(?:if|else|while|for|in|step|return|break|continue)\\b"
         },
         {
           "name": "keyword.other.kyoto",
-          "match": "\\b(?:import|as|function|struct|var|val|private|unsafe)\\b"
+          "match": "\\b(?:import|as|function|struct|enum|union|interface|var|val|private|unsafe)\\b"
         },
         {
           "name": "support.function.builtin.kyoto",
           "match": "\\b(?:alloc|syscall)\\b"
+        },
+        {
+          "name": "constant.language.kyoto",
+          "match": "\\b(?:true|false|null)\\b"
         }
       ]
     },
@@ -112,7 +116,7 @@
       "patterns": [
         {
           "name": "keyword.operator.kyoto",
-          "match": "==|!=|<=|>=|->|::|\\.\\.|[+*/=<>:&.-]"
+          "match": "==|!=|<=|>=|->|::|&&|\\|\\||\\.\\.|[+*/%=<>!&:.-]"
         },
         {
           "name": "punctuation.separator.kyoto",

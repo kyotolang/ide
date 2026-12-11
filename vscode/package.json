@@ -2,7 +2,7 @@
   "name": "kyoto-language",
   "displayName": "Kyoto Language",
   "description": "Syntax and editor support for Kyoto source files",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "kyoto-lang",
   "engines": {
     "vscode": "^1.85.0"
@@ -41,7 +41,7 @@
         "kyoto.compilerPath": {
           "type": "string",
           "default": "",
-          "description": "Absolute Linux path to the Kyoto compiler in a WSL workspace. When empty, use the compiler bundled with this extension, then build/bin/kyoto in the workspace, then kyoto from PATH."
+          "description": "Path to the Kyoto compiler for the current workspace host. Kyoto searches the workspace build directories and PATH when this is empty."
         }
       }
     }

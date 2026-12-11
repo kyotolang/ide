@@ -87,13 +87,18 @@ class Connection {
 function findCompiler() {
     const configured = vscode.workspace.getConfiguration('kyoto').get('compilerPath', '');
     if (configured) return configured;
-    const bundled = path.join(__dirname, 'bin', 'kyoto');
+    const windows = process.platform === 'win32';
+    const executable = windows ? 'kyoto.exe' : 'kyoto';
+    const bundled = path.join(__dirname, 'bin', executable);
     if (fs.existsSync(bundled)) return bundled;
+    const buildDirs = windows ? ['build-native-cmake', 'build-native', 'build'] : ['build', 'build-linux'];
     for (const folder of vscode.workspace.workspaceFolders || []) {
-        const candidate = path.join(folder.uri.fsPath, 'build', 'bin', 'kyoto');
-        if (fs.existsSync(candidate)) return candidate;
+        for (const dir of buildDirs) {
+            const candidate = path.join(folder.uri.fsPath, dir, 'bin', executable);
+            if (fs.existsSync(candidate)) return candidate;
+        }
     }
-    return 'kyoto';
+    return executable;
 }
 
 function toRange(value) {
